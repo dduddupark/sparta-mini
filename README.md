@@ -1,1 +1,1 @@
-<img width="720" height="565" alt="스크린샷 2026-06-16 오후 2 38 59" src="https://github.com/user-attachments/assets/00c47d27-e8f6-4161-96fe-06c16c1da389" />
+<img width="720" height="725" alt="스크린샷 2026-06-16 오후 2 40 27" src="https://github.com/user-attachments/assets/6d687fa4-0497-469e-8fc2-d98c94275c62" />
