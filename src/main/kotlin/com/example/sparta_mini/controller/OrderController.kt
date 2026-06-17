@@ -45,4 +45,24 @@ class OrderController(
             productPrice = product.price,
         )
     }
+
+    // 주문 목록 조회: GET /orders?page=0&size=10
+    @Transactional(readOnly = true)
+    @GetMapping("/orders")
+    fun getOrders(
+        @RequestParam(defaultValue = "0") page: Int,
+        @RequestParam(defaultValue = "10") size: Int
+    ): Map<String, Any> {
+        val orders = orderRepository.findAllWithProduct(page, size)
+        val total = orderRepository.countAll()
+
+        return mapOf(
+            "content" to orders,
+            "page" to page,
+            "size" to size,
+            "totalElements" to total,
+            "totalPages" to (total + size - 1) / size
+        )
+    }
+
 }
