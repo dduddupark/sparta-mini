@@ -9,4 +9,5 @@ class Product(
     var id: Long = 0,
     var name: String,
     var price: Int,
+    var stock: Int = 0,
 )

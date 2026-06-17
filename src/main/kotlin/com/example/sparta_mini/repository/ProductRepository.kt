@@ -8,4 +8,5 @@ interface ProductRepository {
     fun findAll(): List<Product>
     fun updateProduct(product: Product): Product?
     fun deleteProduct(id: Long)
+    fun decreaseStock(productId: Long, quantity: Int): Int
 }
