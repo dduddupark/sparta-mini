@@ -3,10 +3,9 @@ package com.example.sparta_mini.controller
 import com.example.sparta_mini.service.OrderService
 import org.springframework.web.bind.annotation.*
 
-// OrderController.kt
 @RestController
 class OrderController(
-    val orderService: OrderService   // Repository 대신 Service 주입!
+    val orderService: OrderService
 ) {
     @PostMapping("/orders")
     fun createOrder(@RequestParam productId: Long) = orderService.createOrder(productId)

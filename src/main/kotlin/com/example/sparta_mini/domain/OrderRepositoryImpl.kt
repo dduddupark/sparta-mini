@@ -4,10 +4,14 @@ import com.example.sparta_mini.model.Order
 import com.example.sparta_mini.model.OrderResponse
 import com.example.sparta_mini.repository.OrderRepository
 import jakarta.persistence.EntityManager
+import jakarta.persistence.PersistenceContext
+import org.springframework.stereotype.Repository
 
-class OrderRepositoryImpl(
-    val entityManager: EntityManager
-) : OrderRepository {
+@Repository
+class OrderRepositoryImpl : OrderRepository {
+
+    @PersistenceContext
+    private lateinit var entityManager: EntityManager
 
     // 주문 생성
     override fun createOrder(productId: Long): Order {
@@ -23,15 +27,6 @@ class OrderRepositoryImpl(
 
     // 페이지네이션 + JOIN으로 한 번에 조회
     override fun findAllWithProduct(page: Int, size: Int): List<OrderResponse> {
-
-        // 1. 값 검증
-        if (page < 0) {
-            throw IllegalArgumentException("페이지(page)는 0 이상이어야 합니다.")
-        }
-        if (size <= 0) {
-            throw IllegalArgumentException("조회 개수(size)는 1 이상이어야 합니다.")
-        }
-
         return entityManager.createQuery(
             """
         SELECT new com.example.sparta_mini.model.OrderResponse(

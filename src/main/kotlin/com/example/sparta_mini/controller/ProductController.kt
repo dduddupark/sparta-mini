@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.*
 
 @RestController
 class ProductController(
-    val productService: ProductService   // Repository 대신 Service 주입!
+    val productService: ProductService
 ) {
     @PostMapping("/products")
     fun addProduct(@RequestBody product: Product) = productService.addProduct(product)

@@ -3,10 +3,15 @@ package com.example.sparta_mini.domain
 import com.example.sparta_mini.model.Product
 import com.example.sparta_mini.repository.ProductRepository
 import jakarta.persistence.EntityManager
+import jakarta.persistence.PersistenceContext
+import org.springframework.stereotype.Repository
 
-class ProductRepositoryImpl(
-    val entityManager: EntityManager
-) : ProductRepository {
+@Repository
+class ProductRepositoryImpl : ProductRepository {
+
+    @PersistenceContext
+    private lateinit var entityManager: EntityManager
+
     // 상품 등록
     override fun addProduct(product: Product): Product {
         entityManager.persist(product)   // DB에 INSERT
